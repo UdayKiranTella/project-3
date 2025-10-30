@@ -1,0 +1,48 @@
+:root{--bg:#0f172a;--card:#0b1220;--accent:#60a5fa;--muted:#94a3b8}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,Segoe UI,Roboto,Arial;background:#f7fafc;color:#0f172a}
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;background:linear-gradient(90deg,#fff,#f1f5f9)}
+.topbar h1{margin:0;font-size:18px}
+.topbar nav button{margin-left:8px;padding:6px 10px;border-radius:6px;border:1px solid #e2e8f0;background:white}
+.main{padding:14px}
+.editor-grid{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto;gap:12px}
+.pane{background:white;border:1px solid #e6edf3;padding:8px;border-radius:6px;min-height:120px}
+.pane label{display:block;font-size:12px;color:#334155;margin-bottom:6px}
+textarea{width:100%;height:180px;padding:8px;font-family:monospace;font-size:13px;border:1px solid #cbd5e1;border-radius:4px}
+.preview iframe{width:100%;height:320px;border:1px solid #cbd5e1}
+.editor-controls{display:flex;gap:8px;margin-bottom:8px}
+.quiz-root .choices{list-style:none;padding:0}
+.quiz-root .choices li{margin:6px 0}
+.demo-area{margin-top:12px;padding:8px;border:1px dashed #cbd5e1;min-height:90px}
+.topbar nav button:focus,.topbar nav button:hover{outline:none;box-shadow:0 0 0 3px rgba(96,165,250,0.12)}
+.footer{padding:12px;text-align:center;font-size:13px;color:#64748b}
+
+@media (max-width:900px){
+  .editor-grid{grid-template-columns:1fr;grid-template-rows:auto}
+  .preview iframe{height:260px}
+}
+
+/* Toast style */
+.toast{
+  position:fixed;
+  right:20px;
+  bottom:20px;
+  background:rgba(15,23,42,0.95);
+  color:white;
+  padding:10px 14px;
+  border-radius:8px;
+  box-shadow:0 6px 18px rgba(2,6,23,0.4);
+  font-size:14px;
+  z-index:9999;
+}
+
+/* Toast container and animation */
+.toast-container{position:fixed;right:20px;bottom:18px;display:flex;flex-direction:column;gap:8px;z-index:9999}
+.toast-enter{animation:toast-in 260ms ease-out}
+.toast-exit{animation:toast-out 260ms ease-in}
+.toast .toast-message{display:inline-block;margin-right:8px}
+.toast .toast-action{background:transparent;border:1px solid rgba(255,255,255,0.12);color:#fff;padding:6px 8px;border-radius:6px;margin-left:8px}
+.toast .toast-close{background:transparent;border:none;color:#fff;font-size:16px;margin-left:8px}
+
+@keyframes toast-in{from{transform:translateY(12px);opacity:0}to{transform:translateY(0);opacity:1}}
+@keyframes toast-out{from{transform:translateY(0);opacity:1}to{transform:translateY(12px);opacity:0}}
